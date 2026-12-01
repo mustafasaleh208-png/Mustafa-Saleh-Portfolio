@@ -94,11 +94,7 @@ window.SITE = {
     offDutyTitle: "Off the clock",
     offDutyText:
       "I play whatever sport my friends pick up (frisbee and basketball are favorites, and I captained my high school track team). I also cook, usually something I've never made before.",
-    offDutyPhotos: [
-      { src: "images/about/snapshot-1.jpg", caption: "Frisbee with friends" },
-      { src: "images/about/snapshot-2.jpg", caption: "Something new in the kitchen" },
-      { src: "images/about/snapshot-3.jpg", caption: "Add your own caption" },
-    ],
+    offDutyPhotos: [],
   },
 
   /* ---------- PROJECTS ---------- */
