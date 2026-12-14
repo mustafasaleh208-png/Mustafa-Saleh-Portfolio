@@ -38,7 +38,7 @@ window.SITE = {
   hero: {
     headline: "Building fast and learning faster.",
     intro:
-      "I'm Mustafa, a mechanical engineer finishing my degree at Northeastern University in May 2027. Across two co-ops and our all-electric Formula-style race car, I've tested prototypes, designed enclosures and cooling systems, built test rigs, and cut real costs. I thrive in fast-paced R&D environments, and I'm always trying to learn something new.",
+      "I'm Mustafa, a mechanical engineer finishing at Northeastern University in May 2027. Two co-ops and an electric race car team taught me to test prototypes, design enclosures and cooling systems, and build the rigs that prove a design works.",
     status: "Graduating May 2027 \u00B7 Open to full-time mechanical engineering roles",
     images: [
       { src: "images/projects/flexible-connector/01.jpg", alt: "Pneumatic test fixture cycling a flexible electrical connector", color: "navy" },
@@ -52,9 +52,9 @@ window.SITE = {
     title: "About me",
     portrait: { src: "images/about/portrait.jpg", alt: "Portrait of Mustafa Saleh" },
     paragraphs: [
-      "I'm a mechanical engineering student at Northeastern University, and I'm happiest when I'm creating: scribbling rough shapes on paper, building fully modeled assemblies, or watching an idea come off a 3D printer. Working through a hard problem and landing on a solution that holds up is what pulled me toward mechanical design.",
-      "I've worked in fast-paced environments like semiconductor R&D, a chemical-process startup, and Northeastern's electric racing team, and I learn quickly by doing. I taught myself SolidWorks, 3D printer calibration, and simulation along the way, and I hold CSWA and CSWP certifications. I also lead: I'm a project and recruitment lead on the racing team and ASME's mentor coordinator.",
-      "I'm looking for full-time work with real impact. Robotics has always captivated me, and I think it will shape society in a big way. I'm also curious about other industries and enjoy testing where my skills fit.",
+      "I'm happiest when I'm creating: scribbling rough shapes on paper, building a fully modeled assembly, or watching an idea come off a 3D printer. Working through a hard problem and landing on a solution that holds up is what pulled me toward mechanical design.",
+      "I learn by doing. I taught myself SolidWorks, 3D printer calibration, and simulation, and I now lead projects and recruiting on Northeastern Electric Racing and coordinate mentors for ASME.",
+      "I'm looking for full-time work with real impact. Robotics has always captivated me, and I think it will shape society in a big way, but I'm curious about any industry where careful design matters.",
     ],
 
     skillsTitle: "What I work with",
@@ -99,10 +99,8 @@ window.SITE = {
 
   /* ---------- PROJECTS ---------- */
   projectsSection: {
-    title: "Featured projects",
-    intro: "Each project is a story: the problem, what I built, and what I learned. Click any project for the full write-up and more photos.",
-    moreTitle: "More projects",
-    moreIntro: "Swipe or use the arrows. Click a box to open its page.",
+    title: "Projects",
+    intro: "Click any project for the full story: the problem, what I built, and what I learned.",
   },
 
   /* featured: true  -> big row in "Featured projects"
@@ -151,7 +149,38 @@ window.SITE = {
         { src: "images/projects/motor-cooling/04.jpg", alt: "Top view of the race car with the cooling loop installed", caption: "Top view of the installed cooling loop" },
       ],
     },
-
+    {
+      id: "capstone-flame-impact-tester",
+      featured: true,
+      title: "Capstone: Automated Flame and Impact Tester",
+      context: "BETA Technologies \u00B7 Senior capstone",
+      date: "July 2026 to present",
+      color: "steel",
+      summary:
+        "A team of five is building a fully automated rig that simulates thermal runaway with simultaneous flame and impact, for aerospace battery divider materials. I lead the electronics, controls, and a custom dynamic load sensor.",
+      details: [
+        "BETA Technologies is an all-electric VTOL and CTOL aerospace company. Their aircraft use batteries encased in special materials that prevent thermal runaway. To speed up material characterization, BETA sponsored our group of five senior mechanical engineers to automate testing of battery subpack divider materials under simulated thermal runaway conditions. The system applies flame and mechanical impact at the same time, with the goal of improving testing speed, repeatability, and safety compared to the existing manual setup. We manage a $15,000 budget.",
+        "My focus is the electronics and controls architecture. The system integrates an NI CompactDAQ for sensor acquisition, Type K thermocouples for temperature measurement, and pressure instrumentation for the pneumatic impact system and the acetylene torches. LabVIEW provides the operator interface that coordinates gantry movement, monitors sensors, and runs test sequences. Positioning uses Teknic integrated stepper motors with onboard encoders and closed-loop control. I'm responsible for selecting and assembling the controllers that tie the flame, impact, gantry, and CNC systems together.",
+        "I'm currently testing the electronics before full integration, including a dedicated test board to verify sensor communication, data acquisition, and motor control. I'm also developing a sophisticated load sensor that can measure dynamic impact with minimal noise and oscillation, under the guidance of our academic advisor, who has published research on strain gauge based load sensors for medium-speed dynamic tests. The goal is a lightweight aluminum mounting shell that we calibrate for sensitivity in our advisor's lab.",
+      ],
+      lists: [
+        {
+          title: "Requirements",
+          items: [
+            "Move test coupons along three axes with \u00B11 mm accuracy across a 6 in \u00D7 6 in testing envelope",
+            "Apply controlled flame exposure through an oxy-acetylene torch",
+            "Apply 2,200 to 2,600 N of force and a 300 N\u00B7s impulse through a pneumatic cylinder",
+            "Measure cold-side temperature, torch temperatures, applied force, and pressures",
+            "Integrate motion control, data acquisition, and test sequencing through a LabVIEW GUI",
+            "Perform at least eight tests per day while meeting facility and safety constraints",
+          ],
+        },
+      ],
+      tags: ["LabVIEW", "NI cDAQ", "Strain gauge load sensor", "Closed-loop motion control", "Pneumatics", "Data acquisition", "Team of 5"],
+      images: [
+        { src: "images/projects/capstone-flame-impact-tester/01.jpg", alt: "Automated flame and impact tester", caption: "Add a CAD render or photo of the test rig" },
+      ],
+    },
     {
       id: "electrical-integration",
       featured: true,
@@ -187,83 +216,6 @@ window.SITE = {
         { src: "images/projects/electrical-integration/02.jpg", alt: "3D printed enclosure lids and O-rings laid out for gasket testing", caption: "Gasket and lid test pieces" },
       ],
     },
-
-    {
-      id: "capstone-flame-impact-tester",
-      featured: true,
-      title: "Capstone: Automated Flame and Impact Tester",
-      context: "BETA Technologies \u00B7 Senior capstone",
-      date: "July 2026 to present",
-      color: "steel",
-      summary:
-        "A team of five is building a fully automated rig that simulates thermal runaway with simultaneous flame and impact, for aerospace battery divider materials. I lead the electronics, controls, and a custom dynamic load sensor.",
-      details: [
-        "BETA Technologies is an all-electric VTOL and CTOL aerospace company. Their aircraft use batteries encased in special materials that prevent thermal runaway. To speed up material characterization, BETA sponsored our group of five senior mechanical engineers to automate testing of battery subpack divider materials under simulated thermal runaway conditions. The system applies flame and mechanical impact at the same time, with the goal of improving testing speed, repeatability, and safety compared to the existing manual setup. We manage a $15,000 budget.",
-        "My focus is the electronics and controls architecture. The system integrates an NI CompactDAQ for sensor acquisition, Type K thermocouples for temperature measurement, and pressure instrumentation for the pneumatic impact system and the acetylene torches. LabVIEW provides the operator interface that coordinates gantry movement, monitors sensors, and runs test sequences. Positioning uses Teknic integrated stepper motors with onboard encoders and closed-loop control. I'm responsible for selecting and assembling the controllers that tie the flame, impact, gantry, and CNC systems together.",
-        "I'm currently testing the electronics before full integration, including a dedicated test board to verify sensor communication, data acquisition, and motor control. I'm also developing a sophisticated load sensor that can measure dynamic impact with minimal noise and oscillation, under the guidance of our academic advisor, who has published research on strain gauge based load sensors for medium-speed dynamic tests. The goal is a lightweight aluminum mounting shell that we calibrate for sensitivity in our advisor's lab.",
-      ],
-      lists: [
-        {
-          title: "Requirements",
-          items: [
-            "Move test coupons along three axes with \u00B11 mm accuracy across a 6 in \u00D7 6 in testing envelope",
-            "Apply controlled flame exposure through an oxy-acetylene torch",
-            "Apply 2,200 to 2,600 N of force and a 300 N\u00B7s impulse through a pneumatic cylinder",
-            "Measure cold-side temperature, torch temperatures, applied force, and pressures",
-            "Integrate motion control, data acquisition, and test sequencing through a LabVIEW GUI",
-            "Perform at least eight tests per day while meeting facility and safety constraints",
-          ],
-        },
-      ],
-      tags: ["LabVIEW", "NI cDAQ", "Strain gauge load sensor", "Closed-loop motion control", "Pneumatics", "Data acquisition", "Team of 5"],
-      images: [
-        { src: "images/projects/capstone-flame-impact-tester/01.jpg", alt: "Automated flame and impact tester", caption: "Add a CAD render or photo of the test rig" },
-      ],
-    },
-
-    {
-      id: "sitration-process-equipment",
-      featured: false,
-      title: "Gas Scrubber, Filter Housing, and Cell Stack Flipping Jig",
-      context: "SiTration co-op",
-      date: "June 2026",
-      color: "slate",
-      summary:
-        "Supporting equipment for a mining deployment, designed from off-the-shelf parts for about $15,000 versus $85,000 in contractor quotes, plus an ergonomic jig for flipping 45 lb cells.",
-      details: [
-        "Near the end of my SiTration co-op I designed supporting equipment for an upcoming mining deployment. By building around off-the-shelf parts, the estimated cost came to about $15,000, compared with $85,000 quoted by contractors.",
-        "I also created an ergonomic jig to load and flip 11 cells weighing 45 lb each via crane. The jig enabled a new technique for testing cell membrane crossflow.",
-      ],
-      lists: [
-        {
-          title: "Results",
-          items: [
-            "About $15,000 estimated cost versus $85,000 in contractor quotes",
-            "Enabled a new cell membrane crossflow testing technique with a crane-assisted flipping jig for 11 cells at 45 lb each",
-          ],
-        },
-      ],
-      tags: ["Equipment design", "Cost reduction", "Ergonomics", "Off-the-shelf sourcing", "Process equipment"],
-      images: [{ src: "images/projects/sitration-process-equipment/01.jpg", caption: "Add a photo or CAD of the jig or housing" }],
-    },
-
-    {
-      id: "sitration-copper-scraper",
-      featured: false,
-      title: "Copper Scraper",
-      context: "SiTration co-op",
-      date: "April to June 2026",
-      color: "sky",
-      summary:
-        "A scaled-down manual tool for stripping plated copper sheets from steel cathodes, modeled on industrial mining methods, that extracted the largest sheets the team had plated.",
-      details: [
-        "I researched industrial mining methods for removing copper sheets from steel cathodes, along with the relevant material mechanics, and used them to develop a scaled-down manual extraction tool built from 3D printed components and T-slot framing.",
-        "I coordinated with the chemical engineers to plate and extract two double-sided copper sheets measuring 1 ft by 1 ft, the largest the team had plated.",
-      ],
-      tags: ["Research", "3D printing", "T-slot framing", "Material mechanics", "Cross-functional work"],
-      images: [{ src: "images/projects/sitration-copper-scraper/01.jpg", caption: "Add a photo of the scraper or a plated copper sheet" }],
-    },
-
     {
       id: "flexible-connector",
       featured: false,
@@ -297,7 +249,47 @@ window.SITE = {
         { src: "images/projects/flexible-connector/01.jpg", alt: "T-slot test fixture with a pneumatic cylinder cycling two copper connectors", caption: "Test fixture: T-slot frame with a pneumatic cylinder cycling the connectors" },
       ],
     },
-
+    {
+      id: "sitration-process-equipment",
+      featured: false,
+      title: "Gas Scrubber, Filter Housing, and Cell Stack Flipping Jig",
+      context: "SiTration co-op",
+      date: "June 2026",
+      color: "slate",
+      summary:
+        "Supporting equipment for a mining deployment, designed from off-the-shelf parts for about $15,000 versus $85,000 in contractor quotes, plus an ergonomic jig for flipping 45 lb cells.",
+      details: [
+        "Near the end of my SiTration co-op I designed supporting equipment for an upcoming mining deployment. By building around off-the-shelf parts, the estimated cost came to about $15,000, compared with $85,000 quoted by contractors.",
+        "I also created an ergonomic jig to load and flip 11 cells weighing 45 lb each via crane. The jig enabled a new technique for testing cell membrane crossflow.",
+      ],
+      lists: [
+        {
+          title: "Results",
+          items: [
+            "About $15,000 estimated cost versus $85,000 in contractor quotes",
+            "Enabled a new cell membrane crossflow testing technique with a crane-assisted flipping jig for 11 cells at 45 lb each",
+          ],
+        },
+      ],
+      tags: ["Equipment design", "Cost reduction", "Ergonomics", "Off-the-shelf sourcing", "Process equipment"],
+      images: [{ src: "images/projects/sitration-process-equipment/01.jpg", caption: "Add a photo or CAD of the jig or housing" }],
+    },
+    {
+      id: "sitration-copper-scraper",
+      featured: false,
+      title: "Copper Scraper",
+      context: "SiTration co-op",
+      date: "April to June 2026",
+      color: "sky",
+      summary:
+        "A scaled-down manual tool for stripping plated copper sheets from steel cathodes, modeled on industrial mining methods, that extracted the largest sheets the team had plated.",
+      details: [
+        "I researched industrial mining methods for removing copper sheets from steel cathodes, along with the relevant material mechanics, and used them to develop a scaled-down manual extraction tool built from 3D printed components and T-slot framing.",
+        "I coordinated with the chemical engineers to plate and extract two double-sided copper sheets measuring 1 ft by 1 ft, the largest the team had plated.",
+      ],
+      tags: ["Research", "3D printing", "T-slot framing", "Material mechanics", "Cross-functional work"],
+      images: [{ src: "images/projects/sitration-copper-scraper/01.jpg", caption: "Add a photo of the scraper or a plated copper sheet" }],
+    },
     {
       id: "robot-arm-repeatability",
       featured: false,
@@ -330,7 +322,35 @@ window.SITE = {
         { src: "images/projects/robot-arm-repeatability/01.jpg", alt: "3D printed robot arm reaching toward a three dial indicator measurement fixture", caption: "The 3D printed arm with the three-indicator measurement fixture" },
       ],
     },
-
+    {
+      id: "ner-transmission",
+      featured: false,
+      title: "NER Transmission",
+      context: "Northeastern Electric Racing",
+      date: "September to December 2024",
+      color: "sky",
+      summary: "CAD, FEA, and fabrication files supporting the race car's transmission, with a focus on finding weight to cut.",
+      details: [
+        "A summary of the work I did alongside the transmission lead on Northeastern's electric racing team.",
+      ],
+      lists: [
+        {
+          title: "What I did",
+          items: [
+            "Updated the master assembly to reflect continuous design changes",
+            "Designed weld tabs",
+            "Made AutoCAD files for waterjet cutting weld tabs and other mounts",
+            "Ran FEA on the stator and other mounts to justify removing weight",
+            "Compiled system weights to see where weight could be reduced",
+          ],
+        },
+      ],
+      tags: ["SolidWorks", "FEA", "AutoCAD", "Weight reduction"],
+      images: [
+        { src: "images/projects/ner-transmission/01.jpg" },
+        { src: "images/projects/ner-transmission/02.jpg" },
+      ],
+    },
     {
       id: "electronics-chassis",
       featured: false,
@@ -363,37 +383,6 @@ window.SITE = {
         { src: "images/projects/electronics-chassis/04.jpg" },
       ],
     },
-
-    {
-      id: "ner-transmission",
-      featured: false,
-      title: "NER Transmission",
-      context: "Northeastern Electric Racing",
-      date: "September to December 2024",
-      color: "sky",
-      summary: "CAD, FEA, and fabrication files supporting the race car's transmission, with a focus on finding weight to cut.",
-      details: [
-        "A summary of the work I did alongside the transmission lead on Northeastern's electric racing team.",
-      ],
-      lists: [
-        {
-          title: "What I did",
-          items: [
-            "Updated the master assembly to reflect continuous design changes",
-            "Designed weld tabs",
-            "Made AutoCAD files for waterjet cutting weld tabs and other mounts",
-            "Ran FEA on the stator and other mounts to justify removing weight",
-            "Compiled system weights to see where weight could be reduced",
-          ],
-        },
-      ],
-      tags: ["SolidWorks", "FEA", "AutoCAD", "Weight reduction"],
-      images: [
-        { src: "images/projects/ner-transmission/01.jpg" },
-        { src: "images/projects/ner-transmission/02.jpg" },
-      ],
-    },
-
     {
       id: "traveling-museum-expo",
       featured: false,
@@ -415,7 +404,6 @@ window.SITE = {
         { src: "images/projects/traveling-museum-expo/04.jpg" },
       ],
     },
-
     {
       id: "3d-printed-sword",
       featured: false,
@@ -436,38 +424,42 @@ window.SITE = {
   /* ---------- EXPERIENCE ---------- */
   experience: {
     title: "Experience",
+    intro: "Two co-ops in two very different industries, and the same habit: build it, test it, and show the numbers.",
     items: [
       {
         org: "SiTration",
         role: "Mechanical Engineering co-op",
-        dates: "January to June 2026 \u00B7 Watertown, MA",
+        dates: "Jan to Jun 2026",
+        place: "Watertown, MA",
         color: "slate",
-        image: { src: "images/experience/sitration.jpg", alt: "Working at SiTration" },
-        text: "My second co-op, designing and testing hardware for sustainable mining technology and chemical processing alongside process and chemical engineers.",
-        bullets: [
-          "Led testing and manufacturing of scaled-down prototypes for a new chemical processing unit, validating flow configurations to optimize velocity and minimize pressure loss. The results informed a proprietary flow path now in development",
-          "Compared qualitative and quantitative test data against COMSOL simulations to check predicted versus measured results",
-          "Designed and built in-house tools for chemists and process engineers to speed up research on new chemical processes and make existing ones more efficient",
-          "Designed mining deployment equipment for about $15,000 that contractors had quoted at $85,000",
-          "Serviced and organized the machine shop: 3D printers, laser cutters, routers, band saws, a drill press, and hand tools",
+        text: "Sustainable mining and chemical processing startup. I designed and tested hardware alongside chemical and process engineers, and kept the machine shop running.",
+        highlights: [
+          { big: "$15K vs $85K", label: "mining deployment equipment, designed in-house instead of contractor quotes" },
+          { big: "1 ft \u00D7 1 ft", label: "largest plated copper sheets the team had extracted, using my scraper tool" },
         ],
-        projectLink: { label: "See the process equipment project", id: "sitration-process-equipment" },
+        bullets: [
+          "Led testing of scaled-down prototypes that informed a proprietary flow path now in development",
+          "Compared test data against COMSOL simulations to check predicted versus measured results",
+          "Built in-house tools that sped up research for chemists and process engineers",
+        ],
+        projectLink: { label: "Read the process equipment project", id: "sitration-process-equipment" },
       },
       {
         org: "ASMPT NEXX",
         role: "Panel R&D Mechanical Engineering co-op",
-        dates: "January to August 2025 \u00B7 Billerica, MA",
+        dates: "Jan to Aug 2025",
+        place: "Billerica, MA",
         color: "steel",
-        image: { src: "images/projects/flexible-connector/01.jpg", alt: "Test fixture built during the ASMPT NEXX co-op" },
-        text: "My first co-op was a look inside semiconductor manufacturing. I supported development of a new proprietary tool, working with process, chemical, and electrical engineers to solve problems as they came up, and took on a larger project of my own.",
-        bullets: [
-          "Led research and design on multiple projects supporting a new semiconductor processing tool",
-          "Developed and tested an electrical connector for fatigue life using sheet metal, machined parts, and FEA",
-          "Maintained existing tools and met customer demands through ECO documentation and engineering drawings",
-          "Used SolidWorks and PDM, ran design and research reviews, and requested quotes from vendors and machine shops",
-          "Presented my final project to the whole company",
+        text: "A look inside semiconductor manufacturing. I supported a new proprietary tool and took ownership of a fatigue-life connector project from research through testing.",
+        highlights: [
+          { big: "50,000", label: "cycle life target for a flexible connector in a corrosive environment" },
+          { big: "Company-wide", label: "presentation of my final co-op project" },
         ],
-        projectLink: { label: "See the connector project", id: "flexible-connector" },
+        bullets: [
+          "Designed, quoted, and tested a connector using FEA, vendor quotes, and a pneumatic fixture I programmed",
+          "Maintained existing tools through ECO documentation and engineering drawings in SolidWorks PDM",
+        ],
+        projectLink: { label: "Read the connector project", id: "flexible-connector" },
       },
     ],
   },

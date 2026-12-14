@@ -180,7 +180,7 @@
 
   /* ---------- header ---------- */
   function renderHeader() {
-    var links = [["About", "#about"], ["Skills", "#skills"], ["Projects", "#projects"], ["Experience", "#experience"]];
+    var links = [["Projects", "#projects"], ["Experience", "#experience"], ["About", "#about"], ["Skills", "#skills"]];
     (S.extraSections || []).forEach(function (x) { links.push([x.navLabel || x.title, "#" + x.id]); });
     links.push(["Contact", "#contact"]);
 
@@ -213,8 +213,7 @@
         h("p", { class: "lead" }, hero.intro),
         h("div", { class: "hero-actions" },
           h("a", { class: "btn", href: "#projects" }, "See my projects"),
-          S.resume ? h("a", { class: "btn btn-ghost", href: S.resume, target: "_blank", rel: "noopener" }, "View resume") : null,
-          h("a", { class: "btn btn-ghost", href: "#contact" }, "Contact"))),
+          S.resume ? h("a", { class: "btn btn-ghost", href: S.resume, target: "_blank", rel: "noopener" }, "View resume") : null)),
       h("div", { class: "collage" }, tile("tile-a", 0), tile("tile-b", 1), tile("tile-c", 2))));
   }
 
@@ -311,31 +310,29 @@
   function renderProjects() {
     var ps = S.projectsSection || {};
     var all = S.projects || [];
-    var feat = all.filter(function (p) { return p.featured; });
-    var more = all.filter(function (p) { return !p.featured; });
-    return section("projects", "", [
-      head(ps.title || "Projects", ps.intro),
-      feat.map(featureRow),
-      more.length ? rail(more, ps.moreTitle || "More projects", ps.moreIntro) : null
-    ]);
+    var grid = h("div", { class: "proj-grid" }, all.map(miniCard));
+    return section("projects", "", [head(ps.title || "Projects", ps.intro), grid]);
   }
 
   /* ---------- experience ---------- */
   function renderExperience() {
     var e = S.experience;
     if (!e || !(e.items || []).length) return null;
-    return section("experience", "", [
-      head(e.title || "Experience"),
-      e.items.map(function (x) {
-        return h("article", { class: "xp " + theme(x.color) },
-          h("div", {}, pic(x.image, x.org)),
-          h("div", {},
+    return section("experience", "band", [
+      head(e.title || "Experience", e.intro),
+      h("ol", { class: "timeline" }, e.items.map(function (x) {
+        return h("li", { class: "tl-item " + theme(x.color) },
+          h("div", { class: "tl-when" }, h("strong", {}, x.dates), x.place ? h("span", {}, x.place) : null),
+          h("article", { class: "tl-card" },
             h("h3", {}, x.org),
-            h("p", { class: "role" }, h("span", { class: "pill" }, x.role), x.dates ? h("span", {}, x.dates) : null),
-            h("p", {}, x.text),
-            (x.bullets && x.bullets.length) ? h("ul", {}, x.bullets.map(function (b) { return h("li", {}, b); })) : null,
+            h("p", { class: "role" }, x.role),
+            h("p", { class: "tl-story" }, x.text),
+            (x.highlights && x.highlights.length) ? h("ul", { class: "wins" }, x.highlights.map(function (w) {
+              return h("li", {}, h("strong", {}, w.big), h("span", {}, w.label));
+            })) : null,
+            (x.bullets && x.bullets.length) ? h("ul", { class: "tl-list" }, x.bullets.map(function (b) { return h("li", {}, b); })) : null,
             x.projectLink ? h("a", { class: "text-link", href: projectHref(x.projectLink.id) }, x.projectLink.label) : null));
-      })
+      }))
     ]);
   }
 
@@ -389,7 +386,7 @@
 
   function renderHome() {
     document.title = (S.meta && S.meta.title) || S.name;
-    var parts = [renderHero(), renderAbout(), renderSkills(), renderProjects(), renderExperience()]
+    var parts = [renderHero(), renderProjects(), renderExperience(), renderAbout(), renderSkills()]
       .concat((S.extraSections || []).map(renderExtra))
       .concat([renderContact()]);
     app.replaceChildren();
