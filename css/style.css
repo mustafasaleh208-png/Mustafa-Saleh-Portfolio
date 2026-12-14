@@ -336,7 +336,7 @@ dialog { color: var(--ink); }
 
 /* Premiere project (capstone) */
 .proj-grid .mini.feat { grid-column: span 2; grid-row: span 2; border-top-width: 8px; }
-.proj-grid .mini.feat .pic { aspect-ratio: auto; flex: 1 1 auto; min-height: 320px; }
+.proj-grid .mini.feat .pic { aspect-ratio: auto; flex: none; height: 540px; }
 .proj-grid .mini.feat .mini-body { padding: 22px 26px 26px; }
 .proj-grid .mini.feat h4 { font-size: 1.6rem; }
 .proj-grid .mini.feat .blurb { -webkit-line-clamp: 4; font-size: 1.02rem; }
