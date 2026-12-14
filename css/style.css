@@ -333,3 +333,13 @@ dialog { color: var(--ink); }
   .tl-item::before { left: 0; margin-left: 0; }
   .tl-when { text-align: left; flex-direction: row; gap: .75rem; flex-wrap: wrap; }
 }
+
+/* Premiere project (capstone) */
+.proj-grid .mini.feat { grid-column: span 2; grid-row: span 2; border-top-width: 8px; }
+.proj-grid .mini.feat .pic { aspect-ratio: auto; flex: 1 1 auto; min-height: 320px; }
+.proj-grid .mini.feat .mini-body { padding: 22px 26px 26px; }
+.proj-grid .mini.feat h4 { font-size: 1.6rem; }
+.proj-grid .mini.feat .blurb { -webkit-line-clamp: 4; font-size: 1.02rem; }
+.proj-grid .mini.feat::before { content: "Featured project"; position: absolute; z-index: 2; margin: 14px; padding: .2rem .8rem; border-radius: 999px; background: var(--accent); color: var(--on-accent); font: 700 .85rem var(--body); }
+.proj-grid .mini { position: relative; }
+@media (max-width: 700px) { .proj-grid .mini.feat { grid-column: auto; grid-row: auto; } }

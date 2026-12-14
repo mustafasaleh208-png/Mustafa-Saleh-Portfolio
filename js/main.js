@@ -310,7 +310,7 @@
   function renderProjects() {
     var ps = S.projectsSection || {};
     var all = S.projects || [];
-    var grid = h("div", { class: "proj-grid" }, all.map(miniCard));
+    var grid = h("div", { class: "proj-grid" }, all.map(function (p) { var c = miniCard(p); if (p.featured) c.classList.add("feat"); return c; }));
     return section("projects", "", [head(ps.title || "Projects", ps.intro), grid]);
   }
 
