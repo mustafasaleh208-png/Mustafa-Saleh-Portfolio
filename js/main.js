@@ -209,7 +209,6 @@
     var hero = S.hero || {};
     var a = S.about || {};
     return h("section", { class: "hero", id: "about" }, h("div", { class: "wrap hero-grid" },
-      h("div", { class: "portrait theme-steel" }, pic(a.portrait, "Portrait of " + S.name, { cls: "sticker portrait", eager: true })),
       h("div", { class: "hero-text" },
         hero.status ? h("p", { class: "status" }, hero.status) : null,
         h("h1", {}, hero.headline),
@@ -217,7 +216,8 @@
         (a.paragraphs || []).map(function (t) { return h("p", { class: "bio" }, t); }),
         h("div", { class: "hero-actions" },
           h("a", { class: "btn", href: "#projects" }, "See my projects"),
-          S.resume ? h("a", { class: "btn btn-ghost", href: S.resume, target: "_blank", rel: "noopener" }, "View resume") : null))));
+          S.resume ? h("a", { class: "btn btn-ghost", href: S.resume, target: "_blank", rel: "noopener" }, "View resume") : null)),
+      h("div", { class: "portrait theme-steel" }, pic(a.portrait, "Portrait of " + S.name, { cls: "sticker portrait", eager: true }))));
   }
 
   /* ---------- skills (its own band, directly under About) ---------- */

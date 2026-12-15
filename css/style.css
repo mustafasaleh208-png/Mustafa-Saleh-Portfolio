@@ -357,3 +357,11 @@ dialog { color: var(--ink); }
   .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
   .hero .status { display: flex; width: fit-content; max-width: 100%; border-radius: 18px; }
 }
+
+/* Hero: text left, photo right */
+.hero-grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+.hero .portrait { justify-self: end; width: 100%; }
+@media (max-width: 900px) {
+  .hero-grid { grid-template-columns: minmax(0, 1fr); }
+  .hero .portrait { order: -1; justify-self: start; }
+}
