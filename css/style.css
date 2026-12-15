@@ -353,3 +353,7 @@ dialog { color: var(--ink); }
 .hero .bio:first-of-type { margin-top: 1.6rem; }
 .hero-actions { margin-top: 1.8rem; }
 @media (max-width: 900px) { .hero .portrait { max-width: 380px; } }
+@media (max-width: 900px) {
+  .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .hero .status { display: flex; width: fit-content; max-width: 100%; border-radius: 18px; }
+}
