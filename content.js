@@ -53,7 +53,7 @@ window.SITE = {
     paragraphs: [
       "I got into engineering by building with my hands: sketching on paper, modeling, and trying my ideas out in real life. I still start every project that way, and being a mechanical engineer lets me do that every day.",
       "I taught myself SolidWorks, 3D printer calibration, and simulation. I've led projects and recruiting for Northeastern Electric Racing, the student team that designs and builds an electric Formula-style race car. I also coordinate mentors for the American Society of Mechanical Engineers (ASME).",
-      "I'm looking for a full-time mechanical engineering role. I'm most interested in robotics, but I'd consider any industry that needs careful design and testing.",
+      "I'm most interested in robotics, but I'd consider any industry that needs careful design and testing.",
     ],
 
     skillsTitle: "What I work with",

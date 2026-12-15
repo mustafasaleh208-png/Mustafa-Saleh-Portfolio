@@ -186,7 +186,7 @@
 
   /* ---------- header ---------- */
   function renderHeader() {
-    var links = [["Projects", "#projects"], ["Experience", "#experience"], ["About", "#about"], ["Skills", "#skills"]];
+    var links = [["About", "#about"], ["Projects", "#projects"], ["Experience", "#experience"], ["Skills", "#skills"]];
     (S.extraSections || []).forEach(function (x) { links.push([x.navLabel || x.title, "#" + x.id]); });
     links.push(["Contact", "#contact"]);
 
@@ -207,41 +207,17 @@
   /* ---------- hero ---------- */
   function renderHero() {
     var hero = S.hero || {};
-    var imgs = hero.images || [];
-    function tile(cls, i) {
-      var im = imgs[i] || {};
-      return h("div", { class: cls + " " + theme(im.color) }, pic(im, "", { cls: "sticker", eager: true }));
-    }
-    return h("section", { class: "hero" }, h("div", { class: "wrap hero-grid" },
-      h("div", {},
+    var a = S.about || {};
+    return h("section", { class: "hero", id: "about" }, h("div", { class: "wrap hero-grid" },
+      h("div", { class: "portrait theme-steel" }, pic(a.portrait, "Portrait of " + S.name, { cls: "sticker portrait", eager: true })),
+      h("div", { class: "hero-text" },
         hero.status ? h("p", { class: "status" }, hero.status) : null,
         h("h1", {}, hero.headline),
         h("p", { class: "lead" }, hero.title),
+        (a.paragraphs || []).map(function (t) { return h("p", { class: "bio" }, t); }),
         h("div", { class: "hero-actions" },
           h("a", { class: "btn", href: "#projects" }, "See my projects"),
-          S.resume ? h("a", { class: "btn btn-ghost", href: S.resume, target: "_blank", rel: "noopener" }, "View resume") : null)),
-      h("div", { class: "collage" }, tile("tile-a", 0), tile("tile-b", 1), tile("tile-c", 2))));
-  }
-
-  /* ---------- about (with "Off the clock" tucked underneath the bio) ---------- */
-  function renderAbout() {
-    var a = S.about || {};
-    var snaps = norm(a.offDutyPhotos);
-    var off = snaps.length ? h("div", { class: "offduty" },
-      h("h3", {}, a.offDutyTitle || "Off the clock"),
-      a.offDutyText ? h("p", {}, a.offDutyText) : null,
-      h("div", { class: "snaps" }, snaps.map(function (im, idx) {
-        return h("figure", { class: "snap" },
-          h("button", { type: "button", "aria-label": "Open photo " + (idx + 1), onclick: function () { openLightbox(snaps, idx, "Off the clock"); } }, pic(im, "Off the clock photo")),
-          im.caption ? h("figcaption", {}, im.caption) : null);
-      }))) : null;
-
-    return section("about", "", h("div", { class: "about-grid" },
-      h("div", { class: "portrait theme-steel" }, pic(a.portrait, "Portrait of " + S.name, { cls: "sticker portrait", eager: true })),
-      h("div", { class: "about-text" },
-        h("h2", {}, a.title || "About me"),
-        (a.paragraphs || []).map(function (t) { return h("p", {}, t); }),
-        off)));
+          S.resume ? h("a", { class: "btn btn-ghost", href: S.resume, target: "_blank", rel: "noopener" }, "View resume") : null))));
   }
 
   /* ---------- skills (its own band, directly under About) ---------- */
@@ -392,7 +368,7 @@
 
   function renderHome() {
     document.title = (S.meta && S.meta.title) || S.name;
-    var parts = [renderHero(), renderProjects(), renderExperience(), renderAbout(), renderSkills()]
+    var parts = [renderHero(), renderProjects(), renderExperience(), renderSkills()]
       .concat((S.extraSections || []).map(renderExtra))
       .concat([renderContact()]);
     app.replaceChildren();

@@ -343,3 +343,13 @@ dialog { color: var(--ink); }
 .proj-grid .mini.feat::before { content: "Featured project"; position: absolute; z-index: 2; margin: 14px; padding: .2rem .8rem; border-radius: 999px; background: var(--accent); color: var(--on-accent); font: 700 .85rem var(--body); }
 .proj-grid .mini { position: relative; }
 @media (max-width: 700px) { .proj-grid .mini.feat { grid-column: auto; grid-row: auto; } }
+
+
+/* Hero + About combined: portrait left, text right */
+.hero-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 64px; align-items: center; }
+.hero .portrait { max-width: 480px; }
+.hero .lead { margin-top: .9rem; }
+.hero .bio { font-size: 1.1rem; max-width: 36em; margin: 1.1rem 0 0; }
+.hero .bio:first-of-type { margin-top: 1.6rem; }
+.hero-actions { margin-top: 1.8rem; }
+@media (max-width: 900px) { .hero .portrait { max-width: 380px; } }
