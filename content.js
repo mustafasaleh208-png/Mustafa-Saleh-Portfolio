@@ -36,9 +36,9 @@ window.SITE = {
 
   /* ---------- HERO (top of page) ---------- */
   hero: {
-    headline: "Building fast and learning faster.",
+    headline: "Mechanical engineer, Northeastern class of 2027.",
     intro:
-      "I'm Mustafa, a mechanical engineer finishing at Northeastern University in May 2027. Two co-ops and an electric race car team taught me to test prototypes, design enclosures and cooling systems, and build the rigs that prove a design works.",
+      "I graduate from Northeastern University in May 2027. I've done two co-ops (semiconductor R&D and a chemical processing startup) and I work on the electric race car team, where I design cooling systems and enclosures and build test rigs.",
     status: "Graduating May 2027 \u00B7 Open to full-time mechanical engineering roles",
     images: [
       { src: "images/projects/flexible-connector/01.jpg", alt: "Pneumatic test fixture cycling a flexible electrical connector", color: "navy" },
@@ -52,9 +52,9 @@ window.SITE = {
     title: "About me",
     portrait: { src: "images/about/portrait.jpg", alt: "Portrait of Mustafa Saleh" },
     paragraphs: [
-      "I'm happiest when I'm creating: scribbling rough shapes on paper, building a fully modeled assembly, or watching an idea come off a 3D printer. Working through a hard problem and landing on a solution that holds up is what pulled me toward mechanical design.",
-      "I learn by doing. I taught myself SolidWorks, 3D printer calibration, and simulation, and I now lead projects and recruiting on Northeastern Electric Racing and coordinate mentors for ASME.",
-      "I'm looking for full-time work with real impact. Robotics has always captivated me, and I think it will shape society in a big way, but I'm curious about any industry where careful design matters.",
+      "I like making things: sketching on paper, modeling an assembly in SolidWorks, and printing a part to see if it fits. Mechanical design appealed to me because you can test whether an idea works.",
+      "I taught myself SolidWorks, 3D printer calibration, and simulation. On Northeastern Electric Racing I lead projects and recruiting, and I coordinate mentors for ASME.",
+      "I'm looking for a full-time mechanical engineering role. I'm most interested in robotics, but I'd consider any industry that needs careful design and testing.",
     ],
 
     skillsTitle: "What I work with",
@@ -100,7 +100,7 @@ window.SITE = {
   /* ---------- PROJECTS ---------- */
   projectsSection: {
     title: "Projects",
-    intro: "Click any project for the full story: the problem, what I built, and what I learned.",
+    intro: "Click a project for its requirements, my role, and the results.",
   },
 
   /* featured: true  -> big row in "Featured projects"
@@ -287,7 +287,7 @@ window.SITE = {
   /* ---------- EXPERIENCE ---------- */
   experience: {
     title: "Experience",
-    intro: "Two co-ops in two very different industries, and the same habit: build it, test it, and show the numbers.",
+    intro: "Two co-ops: one in semiconductor R&D, one at a chemical processing startup.",
     items: [
       {
         org: "SiTration",
@@ -295,7 +295,7 @@ window.SITE = {
         dates: "Jan to Jun 2026",
         place: "Watertown, MA",
         color: "slate",
-        text: "Sustainable mining and chemical processing startup. I designed and tested hardware alongside chemical and process engineers, and kept the machine shop running.",
+        text: "Sustainable mining and chemical processing startup. I designed and tested hardware with chemical and process engineers and maintained the machine shop.",
         highlights: [
           { big: "$15K vs $85K", label: "mining deployment equipment, designed in-house instead of contractor quotes" },
           { big: "1 ft \u00D7 1 ft", label: "largest plated copper sheets the team had extracted, using my scraper tool" },
@@ -312,7 +312,7 @@ window.SITE = {
         dates: "Jan to Aug 2025",
         place: "Billerica, MA",
         color: "steel",
-        text: "A look inside semiconductor manufacturing. I supported a new proprietary tool and took ownership of a fatigue-life connector project from research through testing.",
+        text: "Semiconductor equipment R&D. I supported a new proprietary tool and owned a connector fatigue-life project from research through testing.",
         highlights: [
           { big: "50,000", label: "cycle life target for a flexible connector in a corrosive environment" },
           { big: "Company-wide", label: "presentation of my final co-op project" },
@@ -335,7 +335,7 @@ window.SITE = {
 
   /* ---------- CONTACT ---------- */
   contact: {
-    title: "Let's build something.",
-    text: "I'm graduating in May 2027 and looking for full-time mechanical engineering roles. Have a project, an opportunity, or just want to talk robots? Email is the fastest way to reach me.",
+    title: "Contact",
+    text: "I graduate in May 2027 and am looking for full-time mechanical engineering roles. Email is the fastest way to reach me.",
   },
 };
