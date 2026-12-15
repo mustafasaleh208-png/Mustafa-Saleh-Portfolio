@@ -116,6 +116,12 @@
       asPage ? h("h1", {}, p.title) : h("h2", { id: "pm-title" }, p.title),
       h("p", { class: "meta" }, p.context ? h("span", { class: "pill" }, p.context) : null, p.date ? h("span", {}, p.date) : null),
       p.note ? h("p", { class: "note" }, p.note) : null,
+      (p.sections || []).map(function (sec) {
+        return h("div", { class: "pm-sec" },
+          h("h3", {}, sec.title),
+          (sec.paragraphs || []).map(function (t) { return h("p", {}, t); }),
+          (sec.items && sec.items.length) ? h("ul", {}, sec.items.map(function (x) { return h("li", {}, x); })) : null);
+      }),
       (p.details || []).map(function (t) { return h("p", {}, t); }),
       (p.lists || []).map(function (l) {
         return h("div", {}, h("h3", {}, l.title), h("ul", {}, (l.items || []).map(function (x) { return h("li", {}, x); })));
@@ -210,7 +216,7 @@
       h("div", {},
         hero.status ? h("p", { class: "status" }, hero.status) : null,
         h("h1", {}, hero.headline),
-        h("p", { class: "lead" }, hero.intro),
+        h("p", { class: "lead" }, hero.title),
         h("div", { class: "hero-actions" },
           h("a", { class: "btn", href: "#projects" }, "See my projects"),
           S.resume ? h("a", { class: "btn btn-ghost", href: S.resume, target: "_blank", rel: "noopener" }, "View resume") : null)),
